@@ -36,11 +36,21 @@ Combine and analyze data from multiple CSV reports.
     ```
 
 3.  **Configure API Key**
-    Create a `.env` file in the root directory and add your YouTube Data API key:
+    
+    **Option A: Streamlit Secrets (Recommended for Deployment)**
+    Create a `.streamlit/secrets.toml` file (local) or configure secrets in Streamlit Cloud:
+    ```toml
+    YOUTUBE_API_KEY = "YOUR_API_KEY_HERE"
+    ```
+
+    **Option B: Environment Variables (Local Testing)**
+    Create a `.env` file:
     ```env
     youtube_api=YOUR_API_KEY_HERE
     ```
-    *Alternatively, you can enter the API key directly in the app sidebar.*
+
+    **Option C: Manual Input**
+    Enter the key in the sidebar if no configuration is found.
 
 ## Running the App
 

@@ -24,9 +24,17 @@ except FileNotFoundError:
     st.warning("styles.css not found. Using default styles.")
 
 st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go to", ["Channel Analyzer", "Data Aggregator"])
 
-st.sidebar.markdown("---")
+# Page selector
+page = st.sidebar.radio(
+    "Choose a tool:",
+    ["Channel Analyzer", "Data Aggregator"]
+)
+
+st.sidebar.markdown("### About")
+st.sidebar.info(
+    "This suite allows you to analyze individual YouTube channels and aggregate data from multiple CSV reports."
+)
 
 if page == "Channel Analyzer":
     st.title("YouTube Channel Analyzer")
@@ -37,11 +45,21 @@ if page == "Channel Analyzer":
         """
     )
 
-    api_key = os.getenv('youtube_api')
+    api_key = None
+
+    try:
+        if 'YOUTUBE_API_KEY' in st.secrets:
+            api_key = st.secrets['YOUTUBE_API_KEY']
+    except Exception:
+        pass 
+
+    if not api_key:
+        api_key = os.getenv('youtube_api')
+
     if not api_key:
         api_key = st.sidebar.text_input("Enter YouTube API Key", type="password", help="Get your API key from the Google Cloud Console.")
         if not api_key:
-            st.warning("Please provide an API Key in .env or the sidebar to proceed.")
+            st.warning("Please provide an API Key in secrets, .env, or the sidebar to proceed.")
             st.stop()
 
     try:
