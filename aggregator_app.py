@@ -18,7 +18,7 @@ try:
 except FileNotFoundError:
     st.warning("styles.css not found. Using default styles.")
 
-st.title("📑 YouTube Data Aggregator")
+st.title(" YouTube Data Aggregator")
 st.markdown("Upload multiple channel CSV files to generate a summary report.")
 
 uploaded_files = st.file_uploader("Upload CSV files", type=['csv'], accept_multiple_files=True)

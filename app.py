@@ -3,7 +3,6 @@ import pandas as pd
 import os
 from dotenv import load_dotenv
 import utils
-from io import BytesIO
 
 load_dotenv()
 
@@ -33,7 +32,7 @@ page = st.sidebar.radio(
 
 st.sidebar.markdown("### About")
 st.sidebar.info(
-    "This suite allows you to analyze individual YouTube channels and aggregate data from multiple CSV reports."
+    "This web app allows you to analyze individual YouTube channels and aggregate data from multiple CSV reports."
 )
 
 if page == "Channel Analyzer":
@@ -183,7 +182,7 @@ if page == "Channel Analyzer":
         st.bar_chart(df.set_index('Title')['Views'])
 
 elif page == "Data Aggregator":
-    st.title("📑 YouTube Data Aggregator")
+    st.title(" YouTube Data Aggregator")
     st.markdown("Upload multiple channel CSV files to generate a comprehensive summary report.")
 
     uploaded_files = st.file_uploader(
