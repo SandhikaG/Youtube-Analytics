@@ -47,30 +47,41 @@ if uploaded_files:
                 st.error(f"File {uploaded_file.name} is missing required columns. Found: {list(df.columns)}")
                 continue
 
-            platform_name = os.path.splitext(uploaded_file.name)[0]
-            
+           
+           # Prefer channel name from CSV if available
+            if "channel name" in df.columns:
+                platform_name = df["channel name"].iloc[0]
+            else:
+                platform_name = os.path.splitext(uploaded_file.name)[0]
+
+            # Prefer subscribers from CSV if available
+            if "subscribers" in df.columns:
+                subscribers = df["subscribers"].iloc[0]
+            else:
+                subscribers = "N/A"
+
             total_views = df[views_col].sum()
             total_likes = df[likes_col].sum()
             total_comments = df[comments_col].sum()
             avg_views = df[views_col].mean()
-            
+
             video_count = df[df[type_col].astype(str).str.contains('Video', case=False, na=False)].shape[0]
             shorts_count = df[df[type_col].astype(str).str.contains('Short', case=False, na=False)].shape[0]
-            
+
             velocity = "N/A" 
-            subscribers = "N/A"
 
             summary_data.append({
                 'Platform': platform_name,
                 '# of Videos': video_count,
                 '# of Shorts': shorts_count,
-                '# of Subscribers': subscribers,
+                '# of Subscribers': subscribers,  # <-- now correct
                 'Avg Views': round(avg_views, 0),
                 'Velocity': velocity,
                 '# of Views': total_views,
                 '# of Like': total_likes,
                 '# of Comments': total_comments
             })
+
 
         except Exception as e:
             st.error(f"Error processing {uploaded_file.name}: {str(e)}")
